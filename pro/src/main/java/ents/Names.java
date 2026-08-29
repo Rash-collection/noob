@@ -28,13 +28,13 @@ public final class Names { // currently final class.
         return this.NAMES.remove(name);
     }
     public boolean replace(String old, String neo){
-        if (old == null || old.isBlank() ||
-            neo == null || neo.isBlank() ||
-            old.equalsIgnoreCase(neo))
+        if (old == null || old.isBlank()||
+            neo == null || neo.isBlank()||
+            old.equalsIgnoreCase(neo)   ||
+            !this.NAMES.containsKey(old)||
+            this.NAMES.containsKey(neo))
                 return false;
-        NameMD md = this.NAMES.get(old);
-        if(md == null || this.NAMES.containsKey(neo))return false;
-        this.NAMES.remove(old);
+        NameMD md = this.NAMES.remove(old);
         this.NAMES.put(neo, md);
         return true;
     }
